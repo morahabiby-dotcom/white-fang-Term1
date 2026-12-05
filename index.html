@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Fang – Chapters 1–3</title>
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#17324d;--mut:#4d6a85;--pri:#2b7de9;--pri2:#1b5fba;--ok:#1f9d55;--okbg:#dff7e8;--no:#c2650a;--nobg:#fff0dc;--acc:#ffb703;--line:#c9def2;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b2b;--card:#1a2b40;--ink:#eef5ff;--mut:#a9c0d8;--pri:#5aa2ff;--pri2:#8cc0ff;--ok:#5fe0a0;--okbg:#14412c;--no:#ffc277;--nobg:#4a3317;--line:#2f4764;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:20px/1.5 "Comic Sans MS","Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+header{text-align:center;padding:16px 12px 4px}
+h1{margin:0;font-size:1.7rem}h2{margin:.2em 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;padding:12px 18px;background:var(--pri);color:#fff;font-weight:700;min-height:48px}
+button:hover{background:var(--pri2)}button.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+button.on{background:var(--acc);color:#222}button:disabled{opacity:.45;cursor:default}
+main{max-width:820px;margin:0 auto;padding:8px 12px 40px}
+.card{background:var(--card);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.big{font-size:5rem;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.line{padding:8px 10px;margin:6px 0;border-radius:14px;background:var(--bg);cursor:pointer}
+.line:hover{outline:3px solid var(--acc)}
+.bar{height:16px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.opt:hover{background:var(--bg)}
+.good{background:var(--okbg);border-radius:16px;padding:12px;margin:10px 0}.try{background:var(--nobg);border-radius:16px;padding:12px;margin:10px 0}
+input[type=text]{font:inherit;width:100%;padding:12px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.hide{display:none}.stars{font-size:2rem;text-align:center}
+.pop{position:fixed;top:-40px;font-size:2rem;animation:fall 2s linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.mis{border-left:8px solid var(--no);padding-left:10px;margin:12px 0}
+</style></head><body>
+<header><h1>🐺 White Fang 🐺</h1><div>Chapters 1–3 · Term 1</div></header>
+<nav id="nav"><button data-v="study">📖 Study</button><button class="alt" data-v="review">🤔 Review</button><button class="alt" data-v="exam">📝 Mini Exams</button></nav>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function pop(e){for(let i=0;i<14;i++){const s=document.createElement('span');s.className='pop';s.textContent=e[i%e.length];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- STUDY ---------- */
+const P=[
+{t:'Meet the Author',e:'✍️',l:['Jack London was born in San Francisco, California, in 1876.','He became the most popular American author of his time.','He did many exciting things in his life.','He went to the cold Yukon in the gold rush.','He wrote about wild animals and the cold lands in the north.'],w:['Wild animals','Cold places']},
+{t:'The Story World',e:'❄️🌲',l:['The story is in North America.','It is very, very cold in winter.','The land is white with snow.','There is ice on the rivers.','Not many people live there. It is hard to stay alive.'],w:['Yukon','Ice']},
+{t:'Ch 1: The She-Wolf (1)',e:'🛷🐕',l:['Bill and Henry are on their way to Fort McGurry.','They must bury Lord Alfred.','Six dogs pull the sled with his body.','They hear a howl. Wolves are close!','The wolves are hungry. The men light a fire.'],w:['howl','sled']},
+{t:'Ch 1: The She-Wolf (2)',e:'🐺🌙',l:['Fatty is missing in the morning.','Next, Frog goes missing. Frog was a clever dog!','A she-wolf stands in the snow. Her fur is gray but looks red when she moves.','The male dogs follow her into the forest.','The men have one gun and three bullets.'],w:['she-wolf','bullets']},
+{t:'Ch 1: The She-Wolf (3)',e:'🔫😢',l:['The men tie the dogs up, but they still escape.','One Ear follows the she-wolf into the trees.','Bill runs after them with the gun.','Henry hears three shots. No more bullets!','Henry is alone. He has no gun and no bullets.'],w:['alone']},
+{t:'Ch 2: Henry Is Alone (1)',e:'🔥👀',l:['Henry goes on with two dogs.','At night he builds a fire.','He sees red eyes in the dark.','He throws burning wood at the wolves.','In the morning the firewood is gone. The wolves stole it!'],w:['firewood']},
+{t:'Ch 2: Henry Is Alone (2)',e:'🌳⚰️',l:['Henry leaves Lord Alfred’s coffin in a tree.','The journey is much faster now.','Henry falls asleep. The she-wolf bites his arm!','He jumps into the fire. The wolves run away.','The dogs are gone.'],w:['coffin']},
+{t:'Ch 2: Henry Is Alone (3)',e:'⭕🔥',l:['Fire is Henry’s only weapon.','At night he makes a circle of fire and sits in the middle.','The wolves wait outside. The she-wolf howls at the moon.','Henry is too tired to be afraid.','In the morning, three men on sleds arrive. Henry is safe!'],w:['circle of fire']},
+{t:'Ch 3: Kiche (1)',e:'🐺🐺',l:['The she-wolf hears the men and leaves first.','She is faster than the other wolves. She knows about humans. She leads the pack.','There is no food, so the pack splits.','She goes with One Eye, an older wolf.','They find rabbits and a moose. They share the food.'],w:['pack']},
+{t:'Ch 3: Kiche (2)',e:'🏞️🐾',l:['The weather changes. The ice on the Mackenzie River melts.','The she-wolf finds a small cave near the river.','She has five cubs.','Four cubs die. Only the gray cub lives.','A lynx attacks One Eye and he dies. That is life in the Wild.'],w:['cub','lynx']},
+{t:'Ch 3: Kiche (3)',e:'🧑‍🤝‍🧑🔥',l:['The gray cub explores the forest.','He smells fire and smoke!','Five Indians sit by a fire.','The cub shows his small white fangs and bites an Indian’s hand.','The Indians laugh when he cries.'],w:['fangs']},
+{t:'Ch 3: Kiche (4)',e:'💖🐺',l:['The she-wolf comes and stands over her cub. She growls.','An Indian calls, “Kiche!”','Kiche ran away last year when they had no food.','She lowers her head and wags her tail.','The Indian pets her head gently.'],w:['Kiche']}
+];
+let si=0;
+function study(){const p=P[si];app.innerHTML=`<div class="card"><div class="bar"><i style="width:${(si+1)/P.length*100}%"></i></div><small>Page ${si+1} of ${P.length}</small>
+<div class="big">${p.e}</div><h2>${esc(p.t)}</h2><div class="row"><button id="ra">🔊 Read Aloud</button></div><div id="ls">${p.l.map(x=>`<p class="line">👉 ${esc(x)}</p>`).join('')}</div>
+<p><b>⭐ Key words:</b> ${p.w.map(esc).join(' · ')}</p><small>Tap any line to hear it.</small>
+<div class="row"><button class="alt" id="bk" ${si?'':'disabled'}>⬅️ Back</button><button id="nx">${si<P.length-1?'Next ➡️':'🎉 Go to Review'}</button></div></div>`;
+$('#ra').onclick=()=>say(p.t+'. '+p.l.join(' '));document.querySelectorAll('.line').forEach((n,i)=>n.onclick=()=>say(p.l[i]));
+$('#bk').onclick=()=>{si--;study();scrollTo(0,0)};$('#nx').onclick=()=>{if(si<P.length-1){si++;study();scrollTo(0,0)}else go('review')}}
+/* ---------- REVIEW ---------- */
+const R=[[1,'Where were Bill and Henry going?','To Fort McGurry.','They were taking Lord Alfred’s body there to bury him.'],[1,'How many dogs pulled the sled at the start?','Six dogs.','Bill fed six fish to six dogs.'],[1,'Which dog went missing first?','Fatty.','Frog went missing the next day.'],[1,'Why did the male dogs run into the forest?','They followed the she-wolf.','The wolves then killed the dogs.'],[1,'How many bullets did the men have?','Three bullets (and one gun).','Bill used all three. Then Henry had none.'],[2,'What did the wolves steal from Henry?','The firewood.','Henry said the wolves were clever.'],[2,'Where did Henry leave Lord Alfred’s coffin?','In a tree.','The sled was lighter, so the journey was faster.'],[2,'What was Henry’s only weapon?','Fire.','He made a circle of fire at night.'],[2,'Who came on sleds in the morning?','Three men – Lord Alfred’s men.','The wolves went away when the men came.'],[3,'Who did the she-wolf leave with?','One Eye, an older wolf.','The pack split because there was no food.'],[3,'How many cubs did the she-wolf have? Which lived?','Five cubs. Only the gray cub lived.','Wolves have many cubs, but not many live.'],[3,'What animal attacked One Eye?','A lynx.','One Eye died.'],[3,'What did the Indians call the she-wolf?','Kiche.','She ran away from them last year.'],[3,'What did the cub do when the Indian tried to pet him?','He bit the Indian’s hand.','The cub was afraid and showed his small white fangs.']];
+let rf=0;
+function review(){app.innerHTML=`<div class="card"><h2>🤔 Think first, then tap!</h2><div class="row">${['All',1,2,3].map(f=>`<button class="${rf==(f=='All'?0:f)?'on':'alt'}" data-f="${f=='All'?0:f}">${f=='All'?'⭐ All':'Chapter '+f}</button>`).join('')}</div></div>`+
+R.filter(r=>!rf||r[0]==rf).map((r,i)=>`<div class="card"><small>Chapter ${r[0]}</small><h3>❓ ${esc(r[1])}</h3><div class="row"><button class="alt" onclick="say(${JSON.stringify(r[1])})">🔊 Read</button><button onclick="this.parentNode.nextElementSibling.classList.toggle('hide')">👀 Show the answer</button></div><div class="good hide"><b>✅ ${esc(r[2])}</b><br>💡 ${esc(r[3])}<br><button class="alt" onclick="say(${JSON.stringify(r[2]+' '+r[3])})">🔊 Read</button></div></div>`).join('');
+app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{rf=+b.dataset.f;review()})}
+/* ---------- EXAMS ---------- */
+const M=(p,o,c,e)=>({k:'mc',p,o,c,e}),T=(p,v,e)=>({k:'mc',p:'True or False? '+p,o:['True','False'],c:v?0:1,e}),S=(p,kw,m,e)=>({k:'sa',p,kw,m,e});
+const X=(pre,d,items)=>items.map(([n,c,e])=>({k:'mc',p:pre+' '+n,o:d,c,e,L:1}));
+const EX=[
+[M('Where were Bill and Henry travelling to?',['Fort Yukon','Fort McGurry','California'],1,'They were taking Lord Alfred to Fort McGurry.'),M('How many dogs pulled the sled at the start?',['six','four','eight'],0,'Six dogs pulled the sled.'),M('What was Henry’s only weapon?',['a gun','a sled','fire'],2,'Henry had no gun. Fire was his only weapon.'),T('Lord Alfred was alive and riding on the sled.',0,'Lord Alfred was dead. His body was on the sled.'),T('Henry built a circle of fire around him.',1,'He sat in the middle of the circle of fire.'),...X('Who is it?',['He is an older wolf and the father of five cubs.','He builds a circle of fire and sits in the middle.','She leads the wolf pack. Her gray fur looks red when she moves.','He is the only cub who stays alive.'],[['Henry',1,'Henry sat in a circle of fire.'],['The she-wolf',2,'The she-wolf led the pack.'],['One Eye',0,'One Eye was the older wolf and the father of the cubs.']]),S('Who arrived on sleds in the morning?',['three men','men','lord alfred'],'Three men (Lord Alfred’s men).','Three men on sleds found Henry.'),S('What did the wolves steal from Henry?',['firewood','wood'],'The firewood.','The wolves stole the firewood from the sled.')],
+[M('Which dog was the first to go missing?',['Fatty','Frog','One Ear'],0,'Fatty ran away first.'),M('How many bullets did the men have?',['two','three','five'],1,'They had one gun and three bullets.'),M('What did Bill take out of a box to feed the dogs?',['bread','meat','six fish'],2,'Bill took out six fish.'),T('Frog was a clever dog.',1,'Yes! That is why the men were surprised.'),T('Bill had a lot of bullets left at the end.',0,'Bill used all three bullets. He had none left.'),...X('Which dog is it?',['He followed the she-wolf into the trees.','He was a clever dog, but he went missing.','He pulled the sled all the way to Fort McGurry.','He ran away in the night.'],[['Fatty',3,'Fatty ran away in the night.'],['Frog',1,'Frog was clever, but he went missing.'],['One Ear',0,'One Ear followed the she-wolf into the trees.']]),S('What did Bill take with him when he ran after the she-wolf?',['gun'],'His gun.','Bill took the gun.'),S('Why did the men tie the dogs up at night?',['run away','escape','safe','wolves','stop'],'So the dogs could not run away.','They tried to keep the dogs safe, but the dogs still escaped.')],
+[M('What did Henry carry with him wherever he went?',['a gun','burning wood','a box'],1,'Fire was his weapon, so he carried burning wood.'),M('Where did Henry leave Lord Alfred’s coffin?',['in a tree','in the river','in a cave'],0,'He left the coffin in a tree.'),M('What did Henry see in the darkness?',['a bear','the sun','red wolf eyes'],2,'He saw the wolves’ red eyes.'),T('The wolves stole Henry’s firewood.',1,'Yes, they did!'),T('The journey was slower without the coffin.',0,'It was faster, because the sled was empty.'),...X('Word to know:',['a box for a person who has died','a long, loud cry that wolves make','a baby wolf','wood that you burn to make a fire'],[['howl',1,'A howl is a long, loud cry.'],['coffin',0,'A coffin is a box for a person who has died.'],['firewood',3,'You burn firewood to make a fire.']]),S('Who had her teeth around Henry’s arm when he woke up?',['she-wolf','she wolf','wolf'],'The she-wolf.','The she-wolf bit his arm.'),S('What did the she-wolf look up at when she howled?',['moon'],'The moon.','She howled at the moon.')],
+[M('Who did the she-wolf leave with when the pack separated?',['One Ear','Fatty','One Eye'],2,'She left with One Eye, an older wolf.'),M('What melted when the weather changed?',['ice on the river','the cave','the fire'],0,'The ice on the Mackenzie River melted.'),M('How many cubs did the she-wolf have?',['three','five','seven'],1,'She had five cubs.'),T('One Eye and the she-wolf shared all the food they found.',1,'Yes, they shared all the food.'),T('All five cubs stayed alive.',0,'Only the gray cub lived.'),...X('Who is it?',['She found a small cave near the river.','He carried a gun and three bullets.','He was attacked by a lynx.','He is all gray, just like his father.'],[['One Eye',2,'A lynx attacked One Eye.'],['The she-wolf',0,'She found a small cave near the river.'],['The gray cub',3,'He is all gray, like One Eye.']]),S('What animal attacked One Eye?',['lynx'],'A lynx.','A lynx attacked One Eye.'),S('Name one animal that One Eye and the she-wolf found to eat.',['rabbit','moose'],'A rabbit or a moose.','They found rabbits and a moose.')],
+[M('What did the gray cub smell in the forest?',['fish and meat','fire and smoke','snow and ice'],1,'He smelled fire and smoke.'),M('How many Indians were sitting around the fire?',['three','ten','five'],2,'There were five Indians.'),M('What name did the Indian call the she-wolf?',['Kiche','Fatty','Lord Alfred'],0,'He called her Kiche.'),T('The cub showed the Indian his small white fangs.',1,'Yes, he showed his fangs.'),T('The she-wolf ran away when she saw the Indians.',0,'No! She stood over her cub and growled.'),...X('Who did it?',['They laughed when the cub cried.','She growled at the men, then wagged her tail.','He built a circle of fire.','He bit an Indian’s hand.'],[['The gray cub',3,'The cub bit the Indian’s hand.'],['The she-wolf',1,'She growled, then wagged her tail.'],['The Indians',0,'The Indians laughed.']]),S('Who came and stood over the cub?',['she-wolf','she wolf','mother','kiche','mum','mom'],'The she-wolf (his mother).','Kiche came to protect her cub.'),S('What did the Indians do when the cub cried?',['laugh'],'They laughed.','The more he cried, the more they laughed.')],
+[M('Why did Bill and Henry light a fire at night?',['to keep wolves away','to cook fish','to see the moon'],0,'Fire keeps the wolves away.'),M('What colour was the cub that stayed alive?',['red','black','gray'],2,'The gray cub stayed alive.'),M('What is the weather like at the start of the story?',['hot','very cold','rainy'],1,'It is very, very cold.'),T('The she-wolf was smaller than the sled-dogs.',0,'She was bigger than the sled-dogs.'),T('At the end of Chapter 1, Henry was alone.',1,'Yes. Bill was gone and Henry had no gun.'),...X('Who is it?',['He runs into the forest with the gun.','She leads the wolf pack.','He is the only cub who stays alive.','He is left alone with no gun and no bullets.'],[['Bill',0,'Bill ran into the forest with the gun.'],['Henry',3,'Henry was alone with no bullets.'],['The gray cub',2,'Only the gray cub lived.']]),S('How many cubs did the she-wolf have?',['five','5'],'Five.','She had five cubs.'),S('Where did the she-wolf have her cubs?',['cave'],'In a small cave near the river.','The cave was near the river.')]];
+let st={name:'',set:0,i:0,sc:0,bad:[],done:0};
+function exam(){app.innerHTML=`<div class="card"><h2>📝 Mini Exams</h2><p>What is your name?</p><input type="text" id="nm" placeholder="Type your name" value="${esc(st.name)}"><p>Pick a set (10 marks each):</p><div class="row">${EX.map((_,i)=>`<button data-s="${i}">Set ${i+1}</button>`).join('')}</div></div>`;
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st={name:$('#nm').value.trim()||'Friend',set:+b.dataset.s,i:0,sc:0,bad:[],done:0};q()})}
+function q(){const Q=EX[st.set][st.i];st.done=0;
+app.innerHTML=`<div class="card"><div class="bar"><i style="width:${st.i/10*100}%"></i></div><small>Set ${st.set+1} · Question ${st.i+1} of 10 · ⭐ ${st.sc}</small>
+<h3>${esc(Q.p)}</h3><div class="row"><button class="alt" onclick="say(${JSON.stringify(Q.p)})">🔊 Read</button></div>
+${Q.k=='mc'?Q.o.map((o,i)=>`<button class="opt" data-o="${i}">${Q.L?'ABCD'[i]+') ':''}${esc(o)}</button>`).join(''):`<input type="text" id="sa" placeholder="Write your answer"><div class="row"><button id="ck">✅ Check</button></div>`}
+<div id="fb"></div></div>`;
+if(Q.k=='mc')app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>fin(Q,+b.dataset.o,Q.o[+b.dataset.o],Q.o[Q.c],+b.dataset.o==Q.c));
+else $('#ck').onclick=()=>{const a=$('#sa').value.trim();if(!a)return;const n=a.toLowerCase();fin(Q,a,a,Q.m,Q.kw.some(k=>n.includes(k)))}}
+function fin(Q,_,given,right,ok){if(st.done)return;st.done=1;
+if(ok){st.sc++;pop(['⭐','🎉','🐺','✨'])}else st.bad.push({p:Q.p,g:given,r:right,e:Q.e,sa:Q.k=='sa'});
+document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+const last=st.i==9;
+$('#fb').innerHTML=`<div class="${ok?'good':'try'}"><b>${ok?'🌟 Great job!':'💪 Nice try! Let’s learn it.'}</b><br>${ok?'':'✅ Answer: <b>'+esc(right)+'</b><br>'}💡 ${esc(Q.e)}</div><div class="row"><button id="nq">${last?'🏆 See my score':'Next ➡️'}</button></div>`;
+$('#nq').onclick=()=>{if(last)end();else{st.i++;q()}}}
+function end(){const s=st.sc,b=s>=9?['🐺','Wolf Pack Leader']:s>=6?['🏔️','Brave Explorer']:['🐾','Little Cub, keep going!'];
+pop(['⭐','🎉','🐺']);
+app.innerHTML=`<div class="card"><div class="big">${b[0]}</div><h2 style="text-align:center">Well done, ${esc(st.name)}!</h2><div class="stars">${'⭐'.repeat(Math.max(1,Math.round(s/2)))}</div><h2 style="text-align:center">Score: ${s} / 10</h2><p style="text-align:center">Badge: <b>${b[1]}</b></p>
+${st.bad.length?`<h3>📚 Let’s look again (for parents too)</h3>`+st.bad.map(m=>`<div class="mis"><b>${esc(m.p)}</b><br>Your answer: ${esc(m.g)}<br>✅ Correct answer: <b>${esc(m.r)}</b><br>💡 ${esc(m.e)}<br><small>🏠 At home: read this part of the chapter together and ask the question out loud.</small></div>`).join(''):'<p>🌈 No mistakes. Amazing!</p>'}
+<div class="row"><button id="ag">🔁 Try again</button><button class="alt" id="ot">📝 Other sets</button><button class="alt" id="st">📖 Study</button></div></div>`;
+$('#ag').onclick=()=>{Object.assign(st,{i:0,sc:0,bad:[],done:0});q()};$('#ot').onclick=exam;$('#st').onclick=()=>go('study')}
+/* ---------- NAV ---------- */
+function go(v){speechSynthesis&&speechSynthesis.cancel();document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.v==v?'on':'alt');({study,review,exam})[v]();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));go('study');
+</script></body></html>
